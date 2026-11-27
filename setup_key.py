@@ -45,7 +45,19 @@ def main() -> None:
         print("No key was entered; files were left unchanged.")
         return
 
-    (PROJECT_DIR / ".env").write_text(f"GROQ_API_KEY={key}\n", encoding="utf-8")
+    env_path = PROJECT_DIR / ".env"
+    existing_user_name = ""
+    if env_path.is_file():
+        for line in env_path.read_text(encoding="utf-8").splitlines():
+            name, separator, value = line.partition("=")
+            if separator and name.strip() == "USER_NAME":
+                existing_user_name = value.strip()
+                break
+
+    env_lines = [f"GROQ_API_KEY={key}"]
+    if existing_user_name:
+        env_lines.append(f"USER_NAME={existing_user_name}")
+    env_path.write_text("\n".join(env_lines) + "\n", encoding="utf-8")
     remove_key_lines(PROJECT_DIR / ".env.txt")
     print(f"Saved key. Length: {len(key)}; first 4 characters: {key[:4]}")
 

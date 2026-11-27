@@ -33,9 +33,10 @@ py -3.13 -m venv .venv
 
 Create a GroqCloud account and an API key at [Groq API Keys](https://console.groq.com/keys). Use the available free access if offered for your account, and keep the key private. The project’s `.gitignore` keeps `.env` files out of Git.
 
-Run the setup helper; it asks for the key with hidden input and writes it to `.env` beside the script:
+Copy the example settings file, then run the setup helper. It asks for the key with hidden input and writes it to `.env` beside the script. The helper preserves `USER_NAME` when present. Optionally edit the `USER_NAME` line in `.env` before running the helper; leave it as `friend` to use the default:
 
 ```powershell
+Copy-Item .env.example .env
 .\.venv\Scripts\python.exe setup_key.py
 ```
 
@@ -70,6 +71,24 @@ In PowerShell, from the project folder, run:
 ```
 
 Say “Wake up E.D.I.T.H” to begin. You can also double-click `start_edith.bat`; it finds Chrome, opens it with port 9222 and the project-local profile, waits briefly, and starts the voice assistant. Log in to Amizone by hand if needed. Say “stop” or “sleep” to return to wake-word listening; press Ctrl+C in the terminal to quit.
+
+## Troubleshooting
+
+### Chrome port 9222 is not reachable
+
+Close the EDITH Chrome window and start it again with `--remote-debugging-port=9222`, as shown above. Keep that Chrome window open while EDITH runs. If Chrome was already open without the debugging option, close it first and restart it using the command or `start_edith.bat`.
+
+### Amizone shows a verification screen
+
+Complete sign-in or verification yourself in the visible Chrome window, then wait for the dashboard to load and retry. EDITH does not bypass or automate verification.
+
+### The Groq key is missing
+
+Run `setup_key.py` again and enter the key in its hidden prompt. Check that `.env` is beside `brain.py` and contains a `GROQ_API_KEY` line. Never share the key in chat or source code.
+
+### Microphone problems
+
+In Windows Settings, allow desktop apps to use the microphone and choose the intended input device. Close other apps that may be using the microphone, then restart EDITH so it can recalibrate. If needed, reinstall dependencies with `.\.venv\Scripts\python.exe -m pip install -r requirements.txt`.
 
 ## Disclaimer
 

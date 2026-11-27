@@ -60,6 +60,29 @@ def read_groq_api_key() -> str:
     raise RuntimeError("GROQ_API_KEY was not found. Checked these files:\n" + checked_files)
 
 
+def read_user_name() -> str:
+    """Read a display name from USER_NAME or the project .env file."""
+    value = os.getenv("USER_NAME", "").strip()
+    if not value:
+        env_path = Path(__file__).resolve().parent / ".env"
+        if env_path.is_file():
+            with env_path.open("r", encoding="utf-8") as env_file:
+                for line in env_file:
+                    name, separator, raw_value = line.strip().partition("=")
+                    if separator and name.strip() == "USER_NAME":
+                        value = raw_value.strip()
+                        break
+
+    value = value.strip().strip("\\\"'`").strip()
+    value = " ".join(value.split())[:40]
+    if not value or not all(
+        unicodedata.category(character)[0] in {"L", "M"} or character in " '-"
+        for character in value
+    ):
+        return "friend"
+    return value
+
+
 def _limit_to_sentences(text: str, limit: int) -> str:
     """Keep EDITH's spoken reply within the requested sentence limit."""
     text = re.sub(r"\s+", " ", text or "").strip()
@@ -114,11 +137,12 @@ class GroqBrain:
             if asks_for_detail
             else 2
         )
+        user_name = read_user_name()
         hour = datetime.now().hour
         time_greeting = (
-            "Good morning" if hour < 12 else
-            "Good afternoon" if hour < 17 else
-            "Good evening"
+            f"Good morning, {user_name}" if hour < 12 else
+            f"Good afternoon, {user_name}" if hour < 17 else
+            f"Good evening, {user_name}"
         )
         compact_snapshot = None
         if attendance_context is not None:
@@ -136,7 +160,7 @@ class GroqBrain:
         snapshot_json = json.dumps(compact_snapshot, ensure_ascii=False, separators=(",", ":"))
 
         system_instruction = (
-            "You are EDITH, a sharp, warm, confident guy and a good friend to the user. "
+            f"You are EDITH, a sharp, warm, confident guy and a good friend to {user_name}. "
             "EDITH is male; use he/him pronouns whenever referring to himself. Speak "
             "like a sharp, warm friend. Use plain spoken words only, with no symbols, "
             "tables, markdown, headings, or lists. The attendance JSON below contains "
@@ -150,7 +174,7 @@ class GroqBrain:
             "Good subject's attended, absent, and total counts plus percentage_rounded. "
             "Name Excellent subjects in one casual "
             "sentence, and mention the In between count. End a short attendance summary "
-            "by asking if the user wants every subject's numbers. If he says full, "
+            f"by asking if {user_name} wants every subject's numbers. If {user_name} asks full, "
             "everything, or each subject, read all subjects with attended out of total "
             "and percentage_rounded, grouped by section; for Danger also say classes needed, and "
             "for skip questions use the matching subject's classes_i_can_still_miss_and_stay_at_75 exactly; "
@@ -158,7 +182,7 @@ class GroqBrain:
             "For weakest-subject questions use snapshot.weakest_subject from the JSON. "
             "If snapshot is null, say the attendance data is unavailable and answer any "
             "general part normally. For non-attendance questions, answer in up to two "
-            "short spoken sentences unless the user asks for more detail. Use recent "
+            f"short spoken sentences unless {user_name} asks for more detail. Use recent "
             "conversation for follow-ups. On the first general exchange only, begin "
             "with the time-of-day greeting "
             f"'{time_greeting}'.\nCompact attendance context JSON: {snapshot_json}"

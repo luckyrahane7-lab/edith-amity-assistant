@@ -1,0 +1,6 @@
+.env*
+!.env.example
+.chrome_profile/
+.venv/
+*.log
+__pycache__/

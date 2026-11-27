@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050b16">
+  <title>EDITH // Command Interface</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+  <script src="{{ url_for('static', filename='dashboard.js') }}" defer></script>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="boot-overlay" id="boot-overlay" aria-hidden="true">
+    <div class="boot-mark">E</div>
+    <div class="boot-copy">EDITH SYSTEMS ONLINE</div>
+    <div class="boot-track"><span></span></div>
+  </div>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark">E</div>
+        <div>
+          <div class="brand-name">E.D.I.T.H.</div>
+          <div class="brand-subtitle">PERSONAL ASSISTANT // LOCAL INTERFACE</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="system-chip" id="connection-state"><span class="live-dot"></span> SYSTEM ONLINE</div>
+        <time class="clock" id="clock">--:--:--</time>
+        <div class="date" id="date">---</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-grid">
+        <section class="orb-panel panel" aria-label="EDITH voice status">
+          <div class="panel-kicker"><span class="kicker-line"></span> NEURAL INTERFACE <span class="panel-index">01 / 03</span></div>
+          <div class="orb-stage">
+            <div class="orb-coordinates coord-top">VOICE LINK <span>ACTIVE</span></div>
+            <div class="orb-coordinates coord-bottom">AUDIO CHANNEL <span>EN-IN</span></div>
+            <div class="orb" id="orb" data-state="sleeping" aria-hidden="true">
+              <div class="orb-aura"></div>
+              <div class="orb-core"><div class="core-light"></div></div>
+              <div class="ring ring-one"></div>
+              <div class="ring ring-two"></div>
+              <div class="ring ring-three"></div>
+              <div class="ring ring-four"></div>
+              <div class="orbit orbit-one"><i></i></div>
+              <div class="orbit orbit-two"><i></i></div>
+              <div class="orbit orbit-three"><i></i></div>
+              <div class="orb-crosshair"></div>
+            </div>
+          </div>
+          <div class="status-block">
+            <div class="status-eyebrow">CURRENT MODE</div>
+            <div class="status-line" id="status-line">SLEEPING</div>
+            <div class="status-caption" id="status-caption">Say “Wake up E.D.I.T.H” to begin.</div>
+          </div>
+          <div class="orb-footer"><span>MICROPHONE <b>READY</b></span><span>LATENCY <b id="latency-readout">--</b></span><span>SECURE LOOPBACK</span></div>
+        </section>
+
+        <section class="attendance-panel panel" aria-label="Attendance overview">
+          <div class="panel-kicker"><span class="kicker-line"></span> ACADEMIC OVERVIEW <span class="panel-index">02 / 03</span></div>
+          <div class="attendance-main">
+            <div class="attendance-ring" id="attendance-ring" style="--progress: 0deg">
+              <div class="attendance-ring-inner">
+                <span class="attendance-value" id="overall-value">—</span>
+                <span class="attendance-label">OVERALL</span>
+              </div>
+            </div>
+            <div class="attendance-meta">
+              <div class="meta-label">ATTENDANCE STATUS</div>
+              <div class="meta-value" id="attendance-state">AWAITING DATA</div>
+              <div class="meta-note" id="attendance-note">Ask EDITH for your attendance.</div>
+            </div>
+          </div>
+          <div class="grand-total-heading">GRAND TOTALS</div>
+          <div class="attendance-stats" aria-label="Grand attendance totals">
+            <div><span class="stat-value" id="subject-count">—</span><span class="stat-label">SUBJECTS</span></div>
+            <div><span class="stat-value stat-green" id="attended-total">—</span><span class="stat-label">ATTENDED</span></div>
+            <div><span class="stat-value stat-red" id="absent-total">—</span><span class="stat-label">ABSENT</span></div>
+            <div><span class="stat-value" id="classes-total">—</span><span class="stat-label">TOTAL CLASSES</span></div>
+          </div>
+          <div class="panel-footnote"><span class="footnote-mark">◆</span> LIVE FROM AMIZONE</div>
+        </section>
+      </section>
+
+      <section class="lower-grid">
+        <section class="subjects-panel panel" aria-label="Subject attendance">
+          <div class="panel-heading-row">
+            <div>
+              <div class="panel-kicker"><span class="kicker-line"></span> SUBJECT MATRIX <span class="panel-index">03 / 03</span></div>
+              <h2>Attendance by subject</h2>
+            </div>
+            <div class="threshold-legend"><span><i class="legend-dot danger"></i> DANGER</span><span><i class="legend-dot good"></i> GOOD</span><span><i class="legend-dot excellent"></i> EXCELLENT</span><span><i class="legend-dot between"></i> IN BETWEEN</span></div>
+          </div>
+          <div class="subject-grid" id="subject-grid">
+            <div class="empty-state">No attendance data yet<span>Ask EDITH for your attendance.</span></div>
+          </div>
+        </section>
+
+        <section class="transcript-panel panel" aria-label="Live conversation transcript">
+          <div class="panel-heading-row transcript-heading">
+            <div>
+              <div class="panel-kicker"><span class="kicker-line"></span> LIVE AUDIO FEED</div>
+              <h2>Transcript</h2>
+            </div>
+            <div class="record-indicator"><span class="live-dot"></span> LIVE</div>
+          </div>
+          <div class="transcript-list" id="transcript-list" aria-live="polite">
+            <div class="empty-state transcript-empty">Conversation will appear here<span>Voice activity is local to this device.</span></div>
+          </div>
+          <div class="transcript-footer"><span>RECENT EXCHANGES</span><span id="transcript-count">0 / 60</span></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer-line"><span>EDITH // COMMAND INTERFACE</span><span>LOCAL DASHBOARD <b>127.0.0.1</b></span><span>VOICE: EN-US-ANDREW</span></footer>
+  </div>
+</body>
+</html>
